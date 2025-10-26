@@ -1,0 +1,86 @@
+<html>
+	<head>
+		<title>Auto-Performance Tuning Demo</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<meta charset="utf-8"/>
+		<link rel="stylesheet" type="text/css" href="/examples/common/micromodal.css" />
+		<link rel="stylesheet" type="text/css" href="/examples/common/index.css" />
+		<script src="/examples/common/tweakpane-3.1.1.min.js"></script>
+	<script src="/examples/common/tweakpane-plugin-essentials.min.js"></script>
+	<script src="/examples/common/tweakpane-image-plugin.min.js"></script>
+	<!-- Load THREE (r149 UMD) and local OrbitControls -->
+	<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js?no-cache=1"></script>
+	<script src="/examples/common/OrbitControls.js"></script>
+	<script>
+		// Ensure the promise exists for code that awaits it
+		window.orbitControlsLoaded = Promise.resolve();
+	</script>
+	<script src="/examples/common/micromodal.min.js"></script>
+	<!-- Load GPUIO UMD to expose window.GPUIO -->
+	<script src="/dist/gpu-io.min.js"></script>
+
+	</head>
+	<body style="background-color: #ebf5ff;">
+		<!-- Example Selector -->
+		<div id="example-selector" style="position: absolute; top: 10px; left: 10px; z-index: 1000; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; font-family: Arial, sans-serif;">
+			<label for="example-select" style="font-weight: bold; margin-right: 10px;">Example:</label>
+			<select id="example-select" style="padding: 5px; border-radius: 3px; border: 1px solid #ccc;">
+				<option value="fluid">Fluid Simulation</option>
+				<option value="reaction-diffusion">Reaction Diffusion</option>
+				<option value="physarum">Physarum Transport Network</option>
+				<option value="wave2d">2D Wave Equation</option>
+				<option value="gol">Conway's Game of Life</option>
+				<option value="fractal">Julia Set Fractal</option>
+			</select>
+		</div>
+		
+		<div class="modal micromodal-slide" id="modal-1" aria-hidden="true">
+			<div class="modal__overlay" tabindex="-1" data-micromodal-close>
+			  <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
+				<header class="modal__header">
+				  <h2 class="modal__title" id="modal-1-title">
+					Auto-Performance Tuning Demo
+				  </h2>
+				  <button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
+				</header>
+				<main class="modal__content" id="modal-1-content">
+					<p>
+						This demo showcases <strong>gpu-io's automatic performance tuning</strong> feature. The simulation adapts its quality settings in real-time based on your device's performance capabilities.
+						You can manually override the auto-tuning to compare different quality presets and see how they affect both visual quality and performance.
+					</p>
+					<p>
+						<strong>Auto-Tuning Features:</strong><br/>
+						• Automatically detects device performance capabilities<br/>
+						• Dynamically adjusts quality settings to maintain smooth framerates<br/>
+						• Provides four quality presets: <code>high</code> (highest), <code>medium</code> (medium), <code>low</code> (low), and <code>minimal</code> (minimal)<br/>
+						• Can be enabled/disabled and customized per application needs
+					</p>
+					<p>
+						<strong>Instructions:</strong> Use the controls on the right to toggle between automatic and manual quality settings. 
+						Touch/mouseover to interact with the fluid simulation. Watch the FPS counter to see how different quality settings affect performance.
+						Press "v" to record a video.
+					</p>
+					<p>
+						<strong>Quality Presets:</strong><br/>
+						• <strong>High:</strong> Maximum quality with highest particle count and resolution<br/>
+						• <strong>Medium:</strong> Balanced quality and performance<br/>
+						• <strong>Low:</strong> Reduced quality for better performance on slower devices<br/>
+						• <strong>Minimal:</strong> Minimal quality for maximum compatibility
+					</p>
+					<p>
+						<strong>Note for Reduced-Motion Users:</strong> If you have reduced-motion preferences enabled, auto-tuning may be disabled by default. 
+						You can manually enable it using the controls or by setting <code>respectReducedMotion: false</code> in the configuration.
+					</p>
+				  <p>
+					This page is part of a series of examples using <a href="https://apps.amandaghassaei.com/gpu-io/examples/">gpu-io</a>, a GPU-accelerated computing library for physics simulations and other mathematical calculations.
+					Find the source code on <a id="sourceCode" href="https://github.com/amandaghassaei/gpu-io/tree/main/examples/auto-performance">Github</a>.
+				  </p>
+				</main>
+			  </div>
+			</div>
+		  </div>
+	</body>
+	<script src="/examples/auto-performance/index.js?v=1761466500"></script>
+	<script src="/examples/auto-performance/examples.js?v=1761466500"></script>
+	<script src="/examples/common/wrapper.js?v=1761466500"></script>
+</html>
